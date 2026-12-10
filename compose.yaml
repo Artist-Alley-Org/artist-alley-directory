@@ -1,0 +1,42 @@
+name: ${AA_DIRECTORY_PROJECT:-aa-directory}
+
+services:
+  directory:
+    build:
+      context: "https://github.com/Artist-Alley-Org/artist-alley.git#${AA_DIRECTORY_REVISION:?set the full upstream commit SHA}"
+      dockerfile: infra/docker/directory/Dockerfile
+      args:
+        BUILD_VERSION: ${AA_DIRECTORY_REVISION:?set the full upstream commit SHA}
+        UID: ${AA_DIRECTORY_UID:-1000}
+        GID: ${AA_DIRECTORY_GID:-1000}
+    image: "aa-directory:${AA_DIRECTORY_REVISION:?set the full upstream commit SHA}"
+    restart: unless-stopped
+    command:
+      - -operator-url=${AA_DIRECTORY_OPERATOR_URL:?set the directory's canonical HTTPS origin}
+      - -operator-name=${AA_DIRECTORY_OPERATOR_NAME:?set the directory's operator name}
+      - -contact=${AA_DIRECTORY_CONTACT:-}
+      - -challenge-ttl=${AA_DIRECTORY_CHALLENGE_TTL:-1h}
+    volumes:
+      - type: bind
+        source: ${AA_DIRECTORY_DATA_DIR:?set the directory's persistent data path}
+        target: /var/lib/aa-directory
+        bind:
+          create_host_path: false
+    ports:
+      - "${AA_DIRECTORY_BIND:-127.0.0.1}:${AA_DIRECTORY_PORT:-8090}:8090"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

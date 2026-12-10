@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+/state/
+/backups/
+operator.priv
+auth-token
+store.json
