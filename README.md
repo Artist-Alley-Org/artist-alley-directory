@@ -2,7 +2,7 @@
 
 Run a directory under a hostname you control. Artist Alley operators can add that URL to discover instances whose operators opted into listing. Each directory has its own signing identity and listings.
 
-This Docker Compose package builds the public [Artist Alley reference server](https://github.com/Artist-Alley-Org/artist-alley/tree/99d218c54373f09bf9957c41ea1374ab50f62cd0/app/cmd/aa-directory) at the full commit SHA in `.env.example`. Each build uses the upstream Dockerfile from the same revision.
+This Docker Compose package builds the public [Artist Alley reference server](https://github.com/Artist-Alley-Org/artist-alley/tree/d94a86578bb28dc91278697bb29c1fe50608d103/app/cmd/aa-directory) at the full commit SHA in `.env.example`. Each build uses the upstream Dockerfile from the same revision.
 
 ## Start a directory
 
@@ -28,6 +28,6 @@ Add the public URL under **Admin → Federation → Directories** in Artist Alle
 
 The state directory holds the listing store, signing key, and administrative token. Keep it private and outside version control. Back up the entire directory securely so restores preserve the signing identity seen by subscribers. To upgrade, back up the state, update `AA_DIRECTORY_REVISION` to a reviewed upstream commit, and rebuild with `docker compose up -d --build --wait`.
 
-For backup and recovery instructions, see the [upstream operations guide](https://github.com/Artist-Alley-Org/artist-alley/blob/99d218c54373f09bf9957c41ea1374ab50f62cd0/infra/docker/directory/README.md). The [directory protocol specification](https://github.com/Artist-Alley-Org/artist-alley/blob/99d218c54373f09bf9957c41ea1374ab50f62cd0/docs/spec/federation-directory/v1.md) describes signed listings and registration.
+For backup and recovery instructions, see the [upstream operations guide](https://github.com/Artist-Alley-Org/artist-alley/blob/d94a86578bb28dc91278697bb29c1fe50608d103/infra/docker/directory/README.md). The [directory protocol specification](https://github.com/Artist-Alley-Org/artist-alley/blob/d94a86578bb28dc91278697bb29c1fe50608d103/docs/spec/federation-directory/v1.md) describes signed listings and registration.
 
 Licensed under [AGPL-3.0](LICENSE).
